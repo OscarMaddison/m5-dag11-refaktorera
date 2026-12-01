@@ -87,23 +87,23 @@ export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
   return kvittoText;
 }
 
-export function sokRatter<T extends Sokbar>(m: T[], rattNamn: string, kategori?: string | null): T[] {
+export function sokRatter<T extends Sokbar>(meny: T[], rattNamn: string, kategori?: string | null): T[] {
   const ratter: T[] = [];
   const trimmatNamn: string = rattNamn.trim().toLowerCase();
-  for (let i: number = 0; i < m.length; i++) {
+  for (let i: number = 0; i < meny.length; i++) {
     let ok: boolean = true;
     if (trimmatNamn != "") {
-      if (m[i].namn.toLowerCase().indexOf(trimmatNamn) === -1) {
+      if (meny[i].namn.toLowerCase().indexOf(trimmatNamn) === -1) {
         ok = false;
       }
     }
     if (kategori != undefined && kategori != "alla") {
-      if (m[i].kategori != kategori) {
+      if (meny[i].kategori != kategori) {
         ok = false;
       }
     }
     if (ok) {
-      ratter.push(m[i]);
+      ratter.push(meny[i]);
     }
   }
   for (let a: number = 0; a < ratter.length; a++) {
