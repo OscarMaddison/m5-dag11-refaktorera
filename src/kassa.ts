@@ -4,7 +4,7 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
-import { momsSats1, momsSats2 } from "./konstanter";
+import { momsSats1, momsSats2, mangdRabatt, rabattMangd } from "./konstanter";
 
 let kvittonummer: number = 0;
 
@@ -20,8 +20,8 @@ export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
   for (let i: number = 0; i < kvittoRader.length; i++) {
     let rad: KassaRad = kvittoRader[i];
     let radPris: number = rad.pris * rad.antal;
-    if (rad.antal >= 10) {
-      radPris = radPris - radPris * 0.05;
+    if (rad.antal >= rabattMangd) {
+      radPris = radPris - radPris * mangdRabatt;
     }
     delsumma = delsumma + radPris;
     if (rad.kategori === "present") {
