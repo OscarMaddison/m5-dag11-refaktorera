@@ -17,22 +17,22 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
   let rabatt: number = 0;
   const rader: { namn: string; summa: number }[] = [];
   for (let i: number = 0; i < r.length; i++) {
-    let x: KassaRad = r[i];
-    let radPris: number = x.pris * x.antal;
-    if (x.antal >= 10) {
+    let rad: KassaRad = r[i];
+    let radPris: number = rad.pris * rad.antal;
+    if (rad.antal >= 10) {
       radPris = radPris - radPris * 0.05;
     }
     delsumma = delsumma + radPris;
-    if (x.kategori === "present") {
+    if (rad.kategori === "present") {
       moms = moms + radPris * 0.25 / 1.25;
     } else {
-      if (x.kategori === "bakverk") {
+      if (rad.kategori === "bakverk") {
         moms = moms + radPris * 0.12 / 1.12;
       } else {
-        if (x.kategori === "lunch") {
+        if (rad.kategori === "lunch") {
           moms = moms + radPris * 0.12 / 1.12;
         } else {
-          if (x.kategori === "dryck") {
+          if (rad.kategori === "dryck") {
             moms = moms + radPris * 0.12 / 1.12;
           } else {
             moms = moms + radPris * 0.25 / 1.25;
@@ -40,7 +40,7 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
         }
       }
     }
-    rader.push({ namn: x.namn, summa: Math.round(radPris * 100) / 100 });
+    rader.push({ namn: rad.namn, summa: Math.round(radPris * 100) / 100 });
   }
   if (k === "STUDENT") {
     rabatt = delsumma * 0.1;
