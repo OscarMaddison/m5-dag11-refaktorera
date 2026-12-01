@@ -19,6 +19,7 @@ Skriv minst åtta. En kodlukt är något som gör koden svår att läsa, ändra 
 
 ## 2. Min plan för moduler
 Vilka moduler vill jag ha, och vad ansvarar varje för? (Plan FÖRE du kodar.)
+pis.ts som tar hand om priserna, moms.ts som beräknar momsen, rabatt.ts som har hand om rabatterna, och meny.ts som fixar menyn.
 
 | Modul | Ansvar |
 |---|---|
