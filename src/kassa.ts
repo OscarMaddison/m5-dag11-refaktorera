@@ -13,7 +13,7 @@ export function nollstallKvittonummer(): void {
 
 export function beraknaOrder(r: KassaRad[], k: string): Order {
   let delsumma: number = 0;
-  let m: number = 0;
+  let moms: number = 0;
   let rabatt: number = 0;
   const rader2: { namn: string; summa: number }[] = [];
   for (let i: number = 0; i < r.length; i++) {
@@ -24,18 +24,18 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
     }
     delsumma = delsumma + s;
     if (x.kategori === "present") {
-      m = m + s * 0.25 / 1.25;
+      moms = moms + s * 0.25 / 1.25;
     } else {
       if (x.kategori === "bakverk") {
-        m = m + s * 0.12 / 1.12;
+        moms = moms + s * 0.12 / 1.12;
       } else {
         if (x.kategori === "lunch") {
-          m = m + s * 0.12 / 1.12;
+          moms = moms + s * 0.12 / 1.12;
         } else {
           if (x.kategori === "dryck") {
-            m = m + s * 0.12 / 1.12;
+            moms = moms + s * 0.12 / 1.12;
           } else {
-            m = m + s * 0.25 / 1.25;
+            moms = moms + s * 0.25 / 1.25;
           }
         }
       }
@@ -53,15 +53,15 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
   } else {
     rabatt = 0;
   }
-  let moms: number = m - m * (rabatt / delsumma);
+  let rabatteradMoms: number = moms - moms * (rabatt / delsumma);
   if (delsumma === 0) {
-    moms = 0;
+    rabatteradMoms = 0;
   }
   const total: number = delsumma - rabatt;
   return {
     delsumma: Math.round(delsumma * 100) / 100,
     rabatt: Math.round(rabatt * 100) / 100,
-    moms: Math.round(moms * 100) / 100,
+    moms: Math.round(rabatteradMoms * 100) / 100,
     total: Math.round(total * 100) / 100,
     rader: rader2,
   };
