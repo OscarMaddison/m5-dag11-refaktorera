@@ -69,21 +69,21 @@ export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
 
 export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
   kvittonummer = kvittonummer + 1;
-  const o: Order = beraknaOrder(kvittoRader, kundTyp);
+  const order: Order = beraknaOrder(kvittoRader, kundTyp);
   let s: string = "KAFÉ KARDEMUMMA\n";
   s = s + "Kvitto nr " + (kvittonummer < 10 ? "00" + kvittonummer : kvittonummer < 100 ? "0" + kvittonummer : kvittonummer) + "\n";
   s = s + "----------------\n";
-  for (let i: number = 0; i < o.rader.length; i++) {
-    let a: string = o.rader[i].summa.toFixed(2).replace(".", ",");
-    s = s + o.rader[i].namn + ": " + a + " kr\n";
+  for (let i: number = 0; i < order.rader.length; i++) {
+    let a: string = order.rader[i].summa.toFixed(2).replace(".", ",");
+    s = s + order.rader[i].namn + ": " + a + " kr\n";
   }
   s = s + "----------------\n";
-  s = s + "Delsumma: " + o.delsumma.toFixed(2).replace(".", ",") + " kr\n";
-  if (o.rabatt > 0) {
-    s = s + "Rabatt: -" + o.rabatt.toFixed(2).replace(".", ",") + " kr\n";
+  s = s + "Delsumma: " + order.delsumma.toFixed(2).replace(".", ",") + " kr\n";
+  if (order.rabatt > 0) {
+    s = s + "Rabatt: -" + order.rabatt.toFixed(2).replace(".", ",") + " kr\n";
   }
-  s = s + "Varav moms: " + o.moms.toFixed(2).replace(".", ",") + " kr\n";
-  s = s + "Att betala: " + o.total.toFixed(2).replace(".", ",") + " kr";
+  s = s + "Varav moms: " + order.moms.toFixed(2).replace(".", ",") + " kr\n";
+  s = s + "Att betala: " + order.total.toFixed(2).replace(".", ",") + " kr";
   return s;
 }
 
