@@ -69,12 +69,12 @@ export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
 
 export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
   kvittonummer = kvittonummer + 1;
-  const o = beraknaOrder(kvittoRader, kundTyp);
-  let s = "KAFÉ KARDEMUMMA\n";
+  const o: Order = beraknaOrder(kvittoRader, kundTyp);
+  let s: string = "KAFÉ KARDEMUMMA\n";
   s = s + "Kvitto nr " + (kvittonummer < 10 ? "00" + kvittonummer : kvittonummer < 100 ? "0" + kvittonummer : kvittonummer) + "\n";
   s = s + "----------------\n";
-  for (let i = 0; i < o.rader.length; i++) {
-    let a = o.rader[i].summa.toFixed(2).replace(".", ",");
+  for (let i: number = 0; i < o.rader.length; i++) {
+    let a: string = o.rader[i].summa.toFixed(2).replace(".", ",");
     s = s + o.rader[i].namn + ": " + a + " kr\n";
   }
   s = s + "----------------\n";
@@ -89,9 +89,9 @@ export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
 
 export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null): T[] {
   const res: T[] = [];
-  const qq = q.trim().toLowerCase();
-  for (let i = 0; i < m.length; i++) {
-    let ok = true;
+  const qq: string = q.trim().toLowerCase();
+  for (let i: number = 0; i < m.length; i++) {
+    let ok: boolean = true;
     if (qq != "") {
       if (m[i].namn.toLowerCase().indexOf(qq) === -1) {
         ok = false;
@@ -106,10 +106,10 @@ export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null
       res.push(m[i]);
     }
   }
-  for (let a = 0; a < res.length; a++) {
-    for (let b = a + 1; b < res.length; b++) {
+  for (let a: number = 0; a < res.length; a++) {
+    for (let b: number = a + 1; b < res.length; b++) {
       if (res[a].namn.localeCompare(res[b].namn, "sv") > 0) {
-        let tmp = res[a];
+        let tmp: T = res[a];
         res[a] = res[b];
         res[b] = tmp;
       }
