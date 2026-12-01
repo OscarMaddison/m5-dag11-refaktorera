@@ -4,6 +4,7 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
+import { momsSats1, momsSats2 } from "./konstanter";
 
 let kvittonummer: number = 0;
 
@@ -24,18 +25,18 @@ export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
     }
     delsumma = delsumma + radPris;
     if (rad.kategori === "present") {
-      moms = moms + radPris * 0.25 / 1.25;
+      moms = moms + radPris * momsSats1 / (1 + momsSats1);
     } else {
       if (rad.kategori === "bakverk") {
-        moms = moms + radPris * 0.12 / 1.12;
+        moms = moms + radPris * momsSats2 / (1 + momsSats2);
       } else {
         if (rad.kategori === "lunch") {
-          moms = moms + radPris * 0.12 / 1.12;
+          moms = moms + radPris * momsSats2 / (1 + momsSats2);
         } else {
           if (rad.kategori === "dryck") {
-            moms = moms + radPris * 0.12 / 1.12;
+            moms = moms + radPris * momsSats2 / (1 + momsSats2);
           } else {
-            moms = moms + radPris * 0.25 / 1.25;
+            moms = moms + radPris * momsSats1 / (1 + momsSats1);
           }
         }
       }
