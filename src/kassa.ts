@@ -11,7 +11,7 @@ export function nollstallKvittonummer(): void {
   kvittonummer = 0;
 }
 
-export function beraknaOrder(kvittoRader: KassaRad[], k: string): Order {
+export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
   let delsumma: number = 0;
   let moms: number = 0;
   let rabatt: number = 0;
@@ -42,9 +42,9 @@ export function beraknaOrder(kvittoRader: KassaRad[], k: string): Order {
     }
     rader.push({ namn: rad.namn, summa: Math.round(radPris * 100) / 100 });
   }
-  if (k === "STUDENT") {
+  if (kundTyp === "STUDENT") {
     rabatt = delsumma * 0.1;
-  } else if (k === "VÄNNER") {
+  } else if (kundTyp === "VÄNNER") {
     if (delsumma >= 100) {
       rabatt = delsumma * 0.15;
     } else {
