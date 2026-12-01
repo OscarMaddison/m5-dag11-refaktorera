@@ -4,7 +4,7 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
-import { momsSats1, momsSats2, mangdRabatt, rabattMangd } from "./konstanter";
+import { momsSats1, momsSats2, mangdRabatt, rabattMangd, studentRabatt, vanRabatt, vanTroskel } from "./konstanter";
 
 let kvittonummer: number = 0;
 
@@ -44,10 +44,10 @@ export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
     rader.push({ namn: rad.namn, summa: Math.round(radPris * 100) / 100 });
   }
   if (kundTyp === "STUDENT") {
-    rabatt = delsumma * 0.1;
+    rabatt = delsumma * studentRabatt;
   } else if (kundTyp === "VÄNNER") {
-    if (delsumma >= 100) {
-      rabatt = delsumma * 0.15;
+    if (delsumma >= vanTroskel) {
+      rabatt = delsumma * vanRabatt;
     } else {
       rabatt = 0;
     }
