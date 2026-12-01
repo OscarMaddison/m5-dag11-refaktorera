@@ -8,7 +8,7 @@ Skriv minst åtta. En kodlukt är något som gör koden svår att läsa, ändra 
 | 8 | global variabel | hotar funktionerna idempotens |
 | 8, 15-18, 56, 60, 72-73, 77, 91-92, 94, 112 | var |  var är opålitligt |
 | 8, 14-18, 60, 70, 72-73, 77, 90-92, 112 | otydlig variabel |  är svårt att tyda |
-| 8, 15-18, 56, 60, 72-73, 77, 92, 94, 112 | variabeltyp saknas |  kan leda till buggar |
+| 8, 15-17, 56, 60, 72-73, 77, 92, 94, 112 | datatyp saknas |  kan leda till buggar |
 | 14-88 | lång funktion |  otydligt |
 | 19, 76, 93, 109-110 | for-loop med index | finns enklare sätt nu |
 | 28-42 | djup nästling | onödigt komplicerat |
