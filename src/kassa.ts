@@ -5,20 +5,20 @@
 
 import type { KassaRad, Order, Sokbar } from "./typer";
 
-var nr = 0;
+let nr = 0;
 
 export function nollstallKvittonummer(): void {
   nr = 0;
 }
 
 export function beraknaOrder(r: KassaRad[], k: string): Order {
-  var d = 0;
-  var m = 0;
-  var rab = 0;
-  var rader2: { namn: string; summa: number }[] = [];
-  for (var i = 0; i < r.length; i++) {
-    var x = r[i];
-    var s = x.pris * x.antal;
+  let d = 0;
+  let m = 0;
+  let rab = 0;
+  const rader2: { namn: string; summa: number }[] = [];
+  for (let i = 0; i < r.length; i++) {
+    let x = r[i];
+    let s = x.pris * x.antal;
     if (x.antal >= 10) {
       s = s - s * 0.05;
     }
@@ -53,11 +53,11 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
   } else {
     rab = 0;
   }
-  var ratt = m - m * (rab / d);
+  let ratt = m - m * (rab / d);
   if (d == 0) {
     ratt = 0;
   }
-  var t = d - rab;
+  const t = d - rab;
   return {
     delsumma: Math.round(d * 100) / 100,
     rabatt: Math.round(rab * 100) / 100,
