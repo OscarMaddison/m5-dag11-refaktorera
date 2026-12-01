@@ -88,7 +88,7 @@ export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
 }
 
 export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null): T[] {
-  const res: T[] = [];
+  const ratter: T[] = [];
   const qq: string = q.trim().toLowerCase();
   for (let i: number = 0; i < m.length; i++) {
     let ok: boolean = true;
@@ -103,17 +103,17 @@ export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null
       }
     }
     if (ok) {
-      res.push(m[i]);
+      ratter.push(m[i]);
     }
   }
-  for (let a: number = 0; a < res.length; a++) {
-    for (let b: number = a + 1; b < res.length; b++) {
-      if (res[a].namn.localeCompare(res[b].namn, "sv") > 0) {
-        let tmp: T = res[a];
-        res[a] = res[b];
-        res[b] = tmp;
+  for (let a: number = 0; a < ratter.length; a++) {
+    for (let b: number = a + 1; b < ratter.length; b++) {
+      if (ratter[a].namn.localeCompare(ratter[b].namn, "sv") > 0) {
+        let tmp: T = ratter[a];
+        ratter[a] = ratter[b];
+        ratter[b] = tmp;
       }
     }
   }
-  return res;
+  return ratter;
 }
