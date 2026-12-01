@@ -74,8 +74,8 @@ export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
   kvittoText = kvittoText + "Kvitto nr " + (kvittonummer < 10 ? "00" + kvittonummer : kvittonummer < 100 ? "0" + kvittonummer : kvittonummer) + "\n";
   kvittoText = kvittoText + "----------------\n";
   for (let i: number = 0; i < order.rader.length; i++) {
-    let a: string = order.rader[i].summa.toFixed(2).replace(".", ",");
-    kvittoText = kvittoText + order.rader[i].namn + ": " + a + " kr\n";
+    let radPris: string = order.rader[i].summa.toFixed(2).replace(".", ",");
+    kvittoText = kvittoText + order.rader[i].namn + ": " + radPris + " kr\n";
   }
   kvittoText = kvittoText + "----------------\n";
   kvittoText = kvittoText + "Delsumma: " + order.delsumma.toFixed(2).replace(".", ",") + " kr\n";
