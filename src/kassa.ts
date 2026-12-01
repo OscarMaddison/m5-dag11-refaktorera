@@ -87,7 +87,7 @@ export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
   return kvittoText;
 }
 
-export function sokRatter<T extends Sokbar>(m: T[], rattNamn: string, f?: string | null): T[] {
+export function sokRatter<T extends Sokbar>(m: T[], rattNamn: string, kategori?: string | null): T[] {
   const ratter: T[] = [];
   const trimmatNamn: string = rattNamn.trim().toLowerCase();
   for (let i: number = 0; i < m.length; i++) {
@@ -97,8 +97,8 @@ export function sokRatter<T extends Sokbar>(m: T[], rattNamn: string, f?: string
         ok = false;
       }
     }
-    if (f != undefined && f != "alla") {
-      if (m[i].kategori != f) {
+    if (kategori != undefined && kategori != "alla") {
+      if (m[i].kategori != kategori) {
         ok = false;
       }
     }
