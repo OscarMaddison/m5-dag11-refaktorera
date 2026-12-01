@@ -53,15 +53,15 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
   } else {
     rabatt = 0;
   }
-  let ratt: number = m - m * (rabatt / delsumma);
+  let moms: number = m - m * (rabatt / delsumma);
   if (delsumma === 0) {
-    ratt = 0;
+    moms = 0;
   }
   const t: number = delsumma - rabatt;
   return {
     delsumma: Math.round(delsumma * 100) / 100,
     rabatt: Math.round(rabatt * 100) / 100,
-    moms: Math.round(ratt * 100) / 100,
+    moms: Math.round(moms * 100) / 100,
     total: Math.round(t * 100) / 100,
     rader: rader2,
   };
