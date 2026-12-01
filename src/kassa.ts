@@ -23,16 +23,16 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
       s = s - s * 0.05;
     }
     orderpris = orderpris + s;
-    if (x.kategori == "present") {
+    if (x.kategori === "present") {
       m = m + s * 0.25 / 1.25;
     } else {
-      if (x.kategori == "bakverk") {
+      if (x.kategori === "bakverk") {
         m = m + s * 0.12 / 1.12;
       } else {
-        if (x.kategori == "lunch") {
+        if (x.kategori === "lunch") {
           m = m + s * 0.12 / 1.12;
         } else {
-          if (x.kategori == "dryck") {
+          if (x.kategori === "dryck") {
             m = m + s * 0.12 / 1.12;
           } else {
             m = m + s * 0.25 / 1.25;
@@ -42,9 +42,9 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
     }
     rader2.push({ namn: x.namn, summa: Math.round(s * 100) / 100 });
   }
-  if (k == "STUDENT") {
+  if (k === "STUDENT") {
     rab = orderpris * 0.1;
-  } else if (k == "VÄNNER") {
+  } else if (k === "VÄNNER") {
     if (orderpris >= 100) {
       rab = orderpris * 0.15;
     } else {
@@ -54,7 +54,7 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
     rab = 0;
   }
   let ratt: number = m - m * (rab / orderpris);
-  if (orderpris == 0) {
+  if (orderpris === 0) {
     ratt = 0;
   }
   const t: number = orderpris - rab;
@@ -93,7 +93,7 @@ export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null
   for (var i = 0; i < m.length; i++) {
     var ok = true;
     if (qq != "") {
-      if (m[i].namn.toLowerCase().indexOf(qq) == -1) {
+      if (m[i].namn.toLowerCase().indexOf(qq) === -1) {
         ok = false;
       }
     }
