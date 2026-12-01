@@ -37,9 +37,9 @@ Ett steg per rad. Efter varje steg: testerna gröna? commit-meddelande?
 | | | |
 
 ## 5. Före och efter
-- Längsta funktionen före (rader):
+- Längsta funktionen före (rader): 55
 - Längsta funktionen efter (rader):
-- Antal magiska tal före / efter:
+- Antal magiska tal före / efter: 27 (om 0 inte räknas)
 - Fick jag ändra något i testerna? (Svaret ska vara nej.)
 
 ## 6. Reflektion
