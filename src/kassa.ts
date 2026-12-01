@@ -5,10 +5,10 @@
 
 import type { KassaRad, Order, Sokbar } from "./typer";
 
-let nr: number = 0;
+let kvittonummer: number = 0;
 
 export function nollstallKvittonummer(): void {
-  nr = 0;
+  kvittonummer = 0;
 }
 
 export function beraknaOrder(r: KassaRad[], k: string): Order {
@@ -68,10 +68,10 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
 }
 
 export function skapaKvitto(r: KassaRad[], k: string): string {
-  nr = nr + 1;
+  kvittonummer = kvittonummer + 1;
   var o = beraknaOrder(r, k);
   var s = "KAFÉ KARDEMUMMA\n";
-  s = s + "Kvitto nr " + (nr < 10 ? "00" + nr : nr < 100 ? "0" + nr : nr) + "\n";
+  s = s + "Kvitto nr " + (kvittonummer < 10 ? "00" + kvittonummer : kvittonummer < 100 ? "0" + kvittonummer : kvittonummer) + "\n";
   s = s + "----------------\n";
   for (var i = 0; i < o.rader.length; i++) {
     var a = o.rader[i].summa.toFixed(2).replace(".", ",");
