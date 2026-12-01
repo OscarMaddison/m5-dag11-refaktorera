@@ -5,7 +5,17 @@ Skriv minst åtta. En kodlukt är något som gör koden svår att läsa, ändra 
 
 | Var (rad) | Lukt | Varför det är ett problem |
 |---|---|---|
-| | | |
+| 8 | global variabel | hotar funktionerna idempotens |
+| 8, 15-18, 56, 60, 72-73, 77, 91-92, 94, 112 | var |  var är opålitligt |
+| 8, 14-18, 60, 70, 72-73, 77, 90-92, 112 | otydlig variabel |  är svårt att tyda |
+| 8, 15-18, 56, 60, 72-73, 77, 92, 94, 112 | variabeltyp saknas |  kan leda till buggar |
+| 14-88 | lång funktion |  otydligt |
+| 19, 76, 93, 109-110 | for-loop med index | finns enklare sätt nu |
+| 28-42 | djup nästling | onödigt komplicerat |
+| 22-23, 27, 30, 33, 36, 38, 46, 48-49 | magiska tal | inflexibelt |
+| 26-39, 43, 62-65, 77-78, 81, 83, 85-86 | repetitiv kod | blir enklare att hantera genom delade funktioner |
+| 26, 29, 32, 35, 45, 47, 57, 96 | == | kan ändra datatyper |
+| 74-75, 78, 80-81, 83, 86-87 | + i string | ${} är tydligare |
 
 ## 2. Min plan för moduler
 Vilka moduler vill jag ha, och vad ansvarar varje för? (Plan FÖRE du kodar.)
