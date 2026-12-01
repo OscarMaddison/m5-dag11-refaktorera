@@ -11,13 +11,13 @@ export function nollstallKvittonummer(): void {
   kvittonummer = 0;
 }
 
-export function beraknaOrder(r: KassaRad[], k: string): Order {
+export function beraknaOrder(kvittoRader: KassaRad[], k: string): Order {
   let delsumma: number = 0;
   let moms: number = 0;
   let rabatt: number = 0;
   const rader: { namn: string; summa: number }[] = [];
-  for (let i: number = 0; i < r.length; i++) {
-    let rad: KassaRad = r[i];
+  for (let i: number = 0; i < kvittoRader.length; i++) {
+    let rad: KassaRad = kvittoRader[i];
     let radPris: number = rad.pris * rad.antal;
     if (rad.antal >= 10) {
       radPris = radPris - radPris * 0.05;
