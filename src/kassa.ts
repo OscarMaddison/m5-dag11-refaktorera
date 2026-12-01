@@ -67,9 +67,9 @@ export function beraknaOrder(kvittoRader: KassaRad[], kundTyp: string): Order {
   };
 }
 
-export function skapaKvitto(r: KassaRad[], k: string): string {
+export function skapaKvitto(kvittoRader: KassaRad[], kundTyp: string): string {
   kvittonummer = kvittonummer + 1;
-  var o = beraknaOrder(r, k);
+  var o = beraknaOrder(kvittoRader, kundTyp);
   var s = "KAFÉ KARDEMUMMA\n";
   s = s + "Kvitto nr " + (kvittonummer < 10 ? "00" + kvittonummer : kvittonummer < 100 ? "0" + kvittonummer : kvittonummer) + "\n";
   s = s + "----------------\n";
